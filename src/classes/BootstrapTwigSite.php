@@ -24,21 +24,45 @@ class BootstrapTwigSite extends Site {
 			'primary' => __( 'Primary Menu', 'bootstrap-twig' ),
 		) );
 
-		add_filter('timber/loader/loader', function($loader){
-
-			//  register twig namespaces for atomic deign patterns
-			$loader->addPath( get_template_directory() . "/templates/macros", 'macros' );
-			$loader->addPath( get_template_directory() . "/templates/components/00-protons", 'protons');
-			$loader->addPath( get_template_directory() . "/templates/components/01-atoms", 'atoms' );
-			$loader->addPath( get_template_directory() . "/templates/components/02-molecules", 'molecules' );
-			$loader->addPath( get_template_directory() . "/templates/components/03-organisms", 'organisms' );
-			$loader->addPath( get_template_directory() . "/templates/components/04-templates", 'templates');
-			// $loader->addPath( get_template_directory() . "/templates/components/05-pages", 'pages');
-
-			return $loader;
-		});
+		add_filter( 'timber/loader/loader', array( $this, 'register_twig_namespaces' ) );
 
 		parent::__construct();
+	}
+
+	/**
+	 * Register Twig namespaces for the atomic design component library,
+	 * e.g. {% include '@atoms/alert.twig' %}.
+	 *
+	 * Each namespace looks in the child theme first (when one is active and has
+	 * the folder), then in this theme, so a child theme can override a single
+	 * component by adding a file with the same name in the same folder.
+	 *
+	 * @param \Twig\Loader\FilesystemLoader $loader
+	 * @return \Twig\Loader\FilesystemLoader
+	 */
+	function register_twig_namespaces( $loader ) {
+		$namespaces = array(
+			'macros'    => 'templates/macros',
+			'protons'   => 'templates/components/00-protons',
+			'atoms'     => 'templates/components/01-atoms',
+			'molecules' => 'templates/components/02-molecules',
+			'organisms' => 'templates/components/03-organisms',
+			'templates' => 'templates/components/04-templates',
+		);
+
+		// Child theme first, then parent; the same directory when no child theme is active.
+		$roots = array_unique( array( get_stylesheet_directory(), get_template_directory() ) );
+
+		foreach ( $namespaces as $namespace => $dir ) {
+			foreach ( $roots as $root ) {
+				$path = $root . '/' . $dir;
+				if ( is_dir( $path ) ) {
+					$loader->addPath( $path, $namespace );
+				}
+			}
+		}
+
+		return $loader;
 	}
 
 	function add_to_context( $context ) {

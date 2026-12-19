@@ -1,7 +1,6 @@
 {
   "name": "rexrana/bootstrap-twig",
-  "description":
-    "WordPress starter theme using Twig templates via Timber library, includes Bootstrap 4 framework",
+  "description": "WordPress starter theme using Twig templates via Timber library, includes Bootstrap 5 framework",
   "type": "wordpress-theme",
   "license": "GPL-2.0-or-later",
   "authors": [
@@ -14,20 +13,28 @@
   ],
   "autoload": {
     "psr-4": {
-      "RexRana\\BootstrapTwig\\": ["src/classes"]
-    },
-    "files": [
-      "inc/enqueue.php",
-      "inc/misc.php",
-      "inc/sidebars.php"
-    ]
+      "RexRana\\BootstrapTwig\\": [
+        "src/classes"
+      ]
+    }
   },
   "require": {
+    "composer/installers": "^2.0",
     "timber/timber": "^2.0"
   },
   "config": {
     "allow-plugins": {
-      "composer/installers": true
+      "composer/installers": true,
+      "phpstan/extension-installer": true
     }
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.4",
+    "szepeviktor/phpstan-wordpress": "^2.0",
+    "phpstan/extension-installer": "^1.4",
+    "php-stubs/woocommerce-stubs": "^11.3"
+  },
+  "scripts": {
+    "phpstan": "phpstan analyse --memory-limit=1G"
   }
 }
