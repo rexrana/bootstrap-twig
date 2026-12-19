@@ -1,1 +1,20 @@
-// Variables overrides
+// Bootstrap variable overrides, imported before Bootstrap's own variables.
+//
+// Bootstrap and Bootswatch define their variables with !default, so the FIRST
+// value assigned wins. Put your own overrides at the top of this file, above
+// any Bootswatch import.
+//
+// Bootstrap's defaults: node_modules/bootstrap/scss/_variables.scss
+// Docs: https://getbootstrap.com/docs/5.3/customize/sass/
+
+// 1. Your overrides, for example:
+// $primary:            #0b7285;
+// $font-family-sans-serif: "Inter", system-ui, sans-serif;
+// $border-radius:      .5rem;
+
+// 2. Optional: start from a Bootswatch theme (https://bootswatch.com/).
+//    Uncomment both lines, and the matching `bootswatch` import in styles.scss.
+//    Setting $web-font-path to false stops Bootswatch loading Google Fonts from
+//    Google's servers; host the theme's font yourself instead.
+// $web-font-path: false;
+// @import "bootswatch/dist/flatly/variables";
