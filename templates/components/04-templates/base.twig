@@ -32,6 +32,10 @@
   {% set body_attributes = attr.attributes( body_attributes ) %}
 
   <body{{ body_attributes }}>
+  {% block body_open %}
+  {# content to output immediately after <body>, e.g. WordPress's wp_body_open() #}
+  {% endblock body_open %}
+
   {% block body %}
   body
   {% endblock body %}

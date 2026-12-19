@@ -1,12 +1,15 @@
 {% extends "@templates/base.twig" %}
 {#
   page_charset: character set to be used for the page
-  page_title: page title
+  page_title: page title (optional; leave unset when something else outputs
+              the <title>, e.g. WordPress's wp_head() with 'title-tag' support)
 #}
 {% block html_head %}
 <meta charset="{{ page_charset }}" />
 <meta http-equiv="Content-Type" content="text/html; charset={{ page_charset }}" />
+{% if page_title is defined and page_title %}
 <title>{{ page_title }}</title>
+{% endif %}
 {% endblock html_head %}
 
 {% block body %}
