@@ -3,7 +3,7 @@
 {% set html_classes = ['no-js'] %}
 {% set html_lang = site.language %}
 {% set page_charset = site.charset %}
-{% set page_title = title ? title : site.name %}
+{# No page_title: WordPress outputs the <title> in wp_head() ('title-tag' theme support). #}
 
 {% block html_head %}
   {{ parent() }}
@@ -11,6 +11,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {{ function('wp_head') }}
 {% endblock html_head %}
+
+{% block body_open %}
+  {{ function('wp_body_open') }}
+{% endblock body_open %}
 
 {% block header %}
   {% include "partial/top-navbar.twig" %}

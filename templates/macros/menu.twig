@@ -11,9 +11,16 @@
   item_element: String (optional): Choose the html element of the menu items.
   item_classes: array: add other classes for the menu items
 
+  menu_level: int (internal): nesting depth, set by the recursive call.
+  parent_item: object (internal): the item whose dropdown this is.
+
+  Bootstrap dropdown toggles only open and close their menu: the click never
+  follows the link. So when a parent item links somewhere (anything other than
+  a placeholder "#" custom link), it is repeated as the first dropdown item,
+  followed by a divider, to keep the parent page reachable.
 #}
 
-{% macro print_menu( menu_items, menu_id, menu_classes, menu_element, item_element, menu_level ) %}
+{% macro print_menu( menu_items, menu_id, menu_classes, menu_element, item_element, menu_level, parent_item ) %}
 
   {% import '@macros/html-attributes.twig' as attr %}
   {% import _self as submenu %}
@@ -30,6 +37,13 @@
   {% set menu_attributes = attr.attributes(menu_attributes) %}
 
   <{{ menu_element }}{{ menu_attributes }}>
+
+    {% if parent_item and parent_item.link|trim not in ['', '#'] %}
+      <li>
+        <a href="{{ parent_item.link }}" class="dropdown-item{{ parent_item.current ? ' active' }}"{{ parent_item.current ? ' aria-current="page"' }}>{{ parent_item.title }}</a>
+      </li>
+      <li><hr class="dropdown-divider"></li>
+    {% endif %}
 
     {% for item in menu_items %}
 
@@ -80,7 +94,7 @@
       {% if item.children %}
         {% set subnav_id = 'submenu-' ~ item.id %}
         {% set subnav_classes = ['dropdown-menu'] %}
-        {{ submenu.print_menu(item.children, subnav_id, subnav_classes, 'ul', 'li', menu_level + 1) }}
+        {{ submenu.print_menu(item.children, subnav_id, subnav_classes, 'ul', 'li', menu_level + 1, item) }}
       {% endif %}
 
       {% if item_element %}

@@ -1,17 +1,14 @@
-(function() {
-  'use strict';
-  window.addEventListener('load', function() {
-    // Fetch all the forms we want to apply custom Bootstrap validation styles to
-    var forms = document.getElementsByClassName('needs-validation');
-    // Loop over them and prevent submission
-    var validation = Array.prototype.filter.call(forms, function(form) {
-      form.addEventListener('submit', function(event) {
-        if (form.checkValidity() === false) {
-          event.preventDefault();
-          event.stopPropagation();
-        }
-        form.classList.add('was-validated');
-      }, false);
-    });
-  }, false);
-})();
+/**
+ * Bootstrap form validation: prevent submitting forms with the `needs-validation`
+ * class while they have invalid fields, and show Bootstrap's validation styles.
+ * Used by the comment form. See https://getbootstrap.com/docs/5.3/forms/validation/
+ */
+document.querySelectorAll( '.needs-validation' ).forEach( ( form ) => {
+	form.addEventListener( 'submit', ( event ) => {
+		if ( ! form.checkValidity() ) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
+		form.classList.add( 'was-validated' );
+	} );
+} );

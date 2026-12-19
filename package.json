@@ -1,14 +1,14 @@
 {
   "name": "bootstrap-twig",
   "version": "1.0.0",
-  "description": "WordPress starter theme using Twig templates via Timber library, includes Bootstrap 4 framework",
-  "directories": {
-    "test": "tests"
-  },
+  "description": "WordPress starter theme using Twig templates via Timber library, includes Bootstrap 5 framework",
   "scripts": {
-    "dev": "npx mix",
-    "watch": "npx mix watch",
-    "prod": "npx mix --production"
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import,global-builtin,color-functions,if-function --style=compressed --no-source-map src/scss/styles.scss dist/css/styles.css",
+    "build:js": "esbuild src/js/main.js --bundle --minify --target=es2019 --outfile=dist/js/main.js",
+    "watch": "concurrently --kill-others --names css,js \"npm:watch:css\" \"npm:watch:js\"",
+    "watch:css": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import,global-builtin,color-functions,if-function --watch src/scss/styles.scss dist/css/styles.css",
+    "watch:js": "esbuild src/js/main.js --bundle --sourcemap --target=es2019 --outfile=dist/js/main.js --watch"
   },
   "repository": {
     "type": "git",
@@ -30,16 +30,17 @@
     "defaults"
   ],
   "devDependencies": {
-    "laravel-mix": "^6.0.49",
-    "resolve-url-loader": "^5.0.0",
-    "sass": "^1.70.0",
-    "sass-loader": "^12.6.0"
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "sass": "^1.70.0"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
-    "bootstrap": "^5.3.2"
+    "bootstrap": "5.3.8",
+    "bootswatch": "5.3.8"
   },
   "allowScripts": {
-    "@parcel/watcher@2.6.0": true
+    "@parcel/watcher@2.6.0": true,
+    "esbuild": false
   }
 }

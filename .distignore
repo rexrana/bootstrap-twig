@@ -1,0 +1,26 @@
+# Version control & editor
+.git/
+.gitignore
+.distignore
+.vscode/
+.directory
+
+# Node / build tooling
+node_modules/
+package.json
+package-lock.json
+.nvmrc
+.browserslistrc
+
+# Source assets (compiled output lives in dist/)
+src/scss/
+src/js/
+
+# Composer manifests (vendor/ is kept: Timber is required at runtime)
+composer.json
+composer.lock
+
+# Dev scripts, docs & static analysis
+bin/
+docs/
+phpstan.neon

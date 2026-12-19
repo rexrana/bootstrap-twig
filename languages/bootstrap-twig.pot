@@ -21,7 +21,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "WordPress starter theme using Twig templates via Timber library, includes Bootstrap 4 framework"
+msgid "WordPress starter theme using Twig templates via Timber library, includes Bootstrap 5 framework"
 msgstr ""
 
 #. Author of the theme
