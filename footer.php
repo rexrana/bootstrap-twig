@@ -6,6 +6,7 @@
  * If you're not using a plugin that requries this behavior (ones that do include Events Calendar Pro and 
  * WooCommerce) you can delete this file and header.php
  */
+use Timber\Timber;
 
 $timberContext = $GLOBALS['timberContext'];
 if ( ! isset( $timberContext ) ) {
